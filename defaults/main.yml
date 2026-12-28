@@ -7,6 +7,10 @@
 #s3cmd_sync_access_key: ~
 #s3cmd_sync_secret_key: ~
 
+# Custom S3-compatible endpoint (e.g. Hetzner Object Storage)
+s3cmd_sync_s3_host: ''
+s3cmd_sync_s3_region: ''
+
 # Flags
 s3cmd_sync_stats: true
 s3cmd_sync_verbose: false

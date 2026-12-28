@@ -30,6 +30,13 @@ Should be included by another role and ran with necessary variables:
     s3cmd_sync_secret_key: 'SECRET_KEY'
 ```
 
+Default endpoint is AWS S3. For any S3-compatible provider, set the endpoint
+host and optionally the region:
+```yaml
+    s3cmd_sync_s3_host: 's3.example.com'
+    s3cmd_sync_s3_region: 'us-east-1'
+```
+
 # Administration
 
 You can manage the Systemd service and timer using `systemctl`:

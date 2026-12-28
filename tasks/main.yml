@@ -22,6 +22,13 @@
       AWS_SECRET_ACCESS_KEY: '{{ s3cmd_sync_secret_key | mandatory }}'
     systemd_timer_script_args: |-
       sync \
+      {% if s3cmd_sync_s3_host | default('') | length > 0 %}
+        --host='{{ s3cmd_sync_s3_host }}' \
+        --host-bucket='%%(bucket)s.{{ s3cmd_sync_s3_host }}' \
+      {% endif %}
+      {% if s3cmd_sync_s3_region | default('') | length > 0 %}
+        --region='{{ s3cmd_sync_s3_region }}' \
+      {% endif %}
       {% if s3cmd_sync_stats %}
         --stats \
       {% endif %}
